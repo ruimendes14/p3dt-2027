@@ -4,7 +4,7 @@
 
 Estado das três modalidades (`src/config/registration.ts`); as que não têm link mostram «Ligação a disponibilizar brevemente»:
 
-- [ ] Formação para professores — grupos 200 e 420
+- [x] Formação para professores — grupos 200 e 420 — https://forms.gle/XZdgAzjXpHCM99cz7 (ativo desde 23-12-2026)
 - [ ] Formação para a Administração Pública
 - [x] Inscrição sem formação — https://forms.gle/RDz4K3ZiuHf1SaMW9 (ativo desde 23-12-2026)
 - [ ] Condições de cada modalidade (valores, creditação, prazos). O site não indica nenhuma.

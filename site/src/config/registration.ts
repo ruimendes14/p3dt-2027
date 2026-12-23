@@ -27,8 +27,8 @@ export const registrationOptions: RegistrationOption[] = [
     title: 'Formação para professores',
     detail: 'Grupos 200 e 420',
     description: 'Inscrição nas conferências com ação de formação dirigida a professores dos grupos 200 e 420.',
-    url: '',
-    status: 'soon',
+    url: 'https://forms.gle/XZdgAzjXpHCM99cz7',
+    status: 'open',
     cta: 'Inscrever-me — professores',
   },
   {
