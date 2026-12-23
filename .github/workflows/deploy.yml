@@ -1,0 +1,66 @@
+# Publica o website no GitHub Pages sempre que há alterações na branch main.
+# Endereço: https://<utilizador>.github.io/p3dt-2027/
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build (subpasta /p3dt-2027/)
+        run: npm run build
+        env:
+          BASE_PATH: /p3dt-2027/
+
+      # O GitHub Pages não lê public/_redirects: o endereço antigo passa a ser uma página de redirecionamento.
+      - name: Redirecionamento /informacao-util
+        run: |
+          mkdir -p dist/informacao-util
+          cat > dist/informacao-util/index.html <<'HTML'
+          <!doctype html>
+          <html lang="pt-PT"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+          <meta http-equiv="refresh" content="0; url=/p3dt-2027/informacoes-uteis">
+          <title>Informações úteis</title></head>
+          <body><a href="/p3dt-2027/informacoes-uteis">Informações úteis</a></body></html>
+          HTML
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

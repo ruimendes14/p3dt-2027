@@ -1,0 +1,3 @@
+# Endereço antigo -> atual (redirecionamento permanente).
+# As páginas inexistentes são servidas por 404.html com o código 404 (sem «catch-all»).
+/informacao-util    /informacoes-uteis    301

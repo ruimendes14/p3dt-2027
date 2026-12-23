@@ -1,0 +1,567 @@
+/* ==========================================================================
+   P3DT 2027 — SISTEMA DE DESIGN
+   Paleta extraída do cartaz oficial (ilustração de Mariana Rio).
+   Tipografia: Schibsted Grotesk (correspondência mais próxima, no Google
+   Fonts, à grotesca pesada do cartaz). Auto-alojada via Fontsource.
+   ========================================================================== */
+@import '@fontsource/schibsted-grotesk/latin-400.css';
+@import '@fontsource/schibsted-grotesk/latin-500.css';
+@import '@fontsource/schibsted-grotesk/latin-600.css';
+@import '@fontsource/schibsted-grotesk/latin-700.css';
+@import '@fontsource/schibsted-grotesk/latin-800.css';
+@import '@fontsource/schibsted-grotesk/latin-900.css';
+@import '@fontsource/schibsted-grotesk/latin-400-italic.css';
+@import 'tailwindcss';
+
+@theme {
+  /* --- Cor: fundos (papel do cartaz) --- */
+  --color-cream: #e7d7b3;        /* fundo dominante do cartaz */
+  --color-paper: #f3ead6;        /* fundo de leitura / cartões */
+  --color-sand: #d9c59a;         /* linhas, separadores suaves */
+
+  /* --- Cor: tipografia e estrutura --- */
+  --color-charcoal: #1e1a17;     /* texto corrido, estrutura */
+  --color-muted: #5c544a;        /* texto secundário (contraste 5,2:1) */
+
+  /* --- Cor: identidade --- */
+  --color-brick: #8e3b1f;        /* títulos (vermelho tijolo) */
+  --color-brick-deep: #6e2a14;   /* hover / pressão */
+  --color-clay: #b17b5b;         /* tijolo esbatido */
+  --color-ochre: #c99a3e;        /* ocre / mostarda — grafismo e texto grande */
+  --color-ochre-ink: #765414;    /* ocre legível em texto pequeno sobre creme */
+  --color-field: #be903d;        /* terra dos campos */
+  --color-petrol: #0a373e;       /* verde petróleo — contraste */
+  --color-petrol-2: #1c413f;
+  --color-teal: #437e6b;         /* verde das árvores — grafismo */
+  --color-teal-ink: #2f6455;     /* verde legível em texto */
+  --color-turquoise: #65a188;    /* verde-turquesa — natureza */
+  --color-terracotta: #e2501f;   /* laranja — apontamentos gráficos */
+  --color-terracotta-ink: #9c340e;  /* 5,1:1 sobre creme */
+
+  /* --- Tipografia --- */
+  --font-sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Escala tipográfica fluida (mín. → máx.) */
+  --text-display: clamp(3rem, 7.4vw, 7.25rem);
+  --text-display--line-height: 0.92;
+  --text-h1: clamp(min(2.5rem, 10.4vw), 5.4vw, 5rem);
+  --text-h1--line-height: 0.96;
+  --text-h2: clamp(2rem, 3.8vw, 3.5rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.4rem, 2.1vw, 1.9rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1.15rem, 1.5vw, 1.4rem);
+  --text-lead--line-height: 1.45;
+
+  /* Movimento */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Animações */
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  @keyframes drift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-14px); }
+  }
+}
+
+/* Espaçamentos e grelha (fora do @theme: tokens livres) */
+:root {
+  --space-section: clamp(3rem, 6vw, 5.5rem);
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: 1320px;
+  --radius: 4px;
+  --header-h: 76px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: 'ss01' on;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  /* Texto ampliado (definição de acessibilidade) e ecrãs estreitos: uma palavra só é partida
+     quando não cabe sozinha numa linha; e as colunas das grelhas podem encolher até à largura do
+     ecrã em vez de alargarem a página. Sem efeito quando o conteúdo já cabe. */
+  body { overflow-wrap: break-word; }
+  .grid > * { min-width: 0; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-ochre); color: var(--color-charcoal); }
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img { max-width: 100%; height: auto; }
+  /* evita que conteúdo longo alargue colunas de grelha em ecrãs pequenos */
+  .grid > * { min-width: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------ componentes */
+@layer components {
+  .container-p3 {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--space-gutter);
+  }
+  .section { padding-block: var(--space-section); }
+
+  /* Capa da página inicial (≥ 1024px): prédios da Torre Lidador (espelhados) encostados ao bordo direito, assentes
+     na faixa de campos; 7% da base (altura = 1,028 × largura) fica por trás da faixa, para nenhum prédio parecer suspenso.
+     O texto ocupa a largura até aos prédios, para o título ficar em três linhas e a capa caber num ecrã Full HD. */
+  @media (min-width: 1024px) {
+    .hero { --bld-w: min(31vw, 480px); }
+    .hero-edificios {
+      position: absolute;
+      right: 0;
+      bottom: calc(var(--strip-h) - var(--bld-w) * 0.072);
+      width: var(--bld-w);
+      height: auto;
+    }
+    .hero-copy {
+      max-width: calc(100vw - var(--bld-w) - (100vw - min(100vw, var(--container))) / 2 - var(--space-gutter) - 2.5rem);
+    }
+  }
+
+  /* Ligações de texto isoladas: alarga a área de toque para ~44px sem mudar o desenho. */
+  .hit-area { position: relative; }
+  .hit-area::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2)) -6px;
+  }
+
+  /* Textura de papel — sobreposição subtil, como o grão do cartaz */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .grain > * { position: relative; z-index: 2; }
+
+  /* Hierarquia tipográfica */
+  .eyebrow {
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-ochre-ink);
+    line-height: 1.3;
+  }
+  .eyebrow-light { color: var(--color-ochre); }
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    color: var(--color-brick);
+  }
+  .h-section {
+    min-width: 0;
+    font-weight: 800;
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: -0.024em;
+    color: var(--color-brick);
+  }
+  .lead {
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .caps {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .prose-p3 p + p { margin-top: 1.1em; }
+  .prose-p3 p { max-width: 64ch; }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.35rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    border: 2px solid transparent;
+    transition: background-color 0.25s var(--ease-out-soft), color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-soft);
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1.1;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--color-brick); color: var(--color-paper); }
+  .btn-primary:hover { background: var(--color-brick-deep); }
+  .btn-secondary { border-color: var(--color-charcoal); color: var(--color-charcoal); background: transparent; }
+  .btn-secondary:hover { background: var(--color-charcoal); color: var(--color-cream); }
+  .btn-ochre { background: var(--color-ochre); color: var(--color-charcoal); }
+  .btn-ochre:hover { background: var(--color-cream); }
+  .btn-light { border-color: var(--color-cream); color: var(--color-cream); }
+  .btn-light:hover { background: var(--color-cream); color: var(--color-petrol); }
+
+  /* Ligação de destaque: texto + bloco do ícone, em verde de leitura.
+     Sem maiúsculas nem fundo cheio — distinta dos botões principais (.btn). */
+  .link-action {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    min-height: 44px;
+    border: 2px solid var(--color-teal-ink);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--color-teal) 5%, var(--color-paper));
+    color: var(--color-teal-ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out-soft), color 0.25s, box-shadow 0.25s var(--ease-out-soft);
+  }
+  .link-action__text { min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; padding: 0.5rem 0.95rem; }
+  .link-action__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.6rem;
+    background: var(--color-teal-ink);
+    color: var(--color-cream);
+    transition: background-color 0.25s;
+  }
+  .link-action__icon svg { transition: transform 0.3s var(--ease-out-soft); }
+  .link-action:hover { background: var(--color-teal-ink); color: var(--color-cream); box-shadow: 4px 4px 0 0 var(--color-charcoal); }
+  .link-action:hover .link-action__icon { background: var(--color-petrol); }
+  .link-action:hover .link-action__icon svg { transform: translateX(3px); }
+  .link-action[target='_blank']:hover .link-action__icon svg { transform: translate(2px, -2px); }
+  .link-action:active { box-shadow: none; }
+
+  /* Ligação discreta: cor + peso, sem sublinhado permanente; o sublinhado surge ao passar o rato ou com foco.
+     A cor fica nas classes utilitárias de cada uso (p. ex. text-teal-ink hover:text-brick). */
+  .link-quiet {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .link-quiet:hover,
+  .link-quiet:focus-visible { text-decoration-color: currentColor; }
+
+  /* Ligação no meio de uma frase: sublinhado fino e esbatido, para não depender só da cor (WCAG 1.4.1). */
+  .link-inline {
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.22em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .link-inline:hover,
+  .link-inline:focus-visible { color: var(--color-brick); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+  /* «Página seguinte» — fim de cada página, à direita. Mesma linguagem da ligação de destaque (.link-action), em maior. */
+  .next-page {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    min-height: 64px;
+    border: 2px solid var(--color-teal-ink);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--color-teal) 5%, var(--color-paper));
+    color: var(--color-teal-ink);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out-soft), color 0.25s, box-shadow 0.25s var(--ease-out-soft);
+  }
+  .next-page__text { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.2rem; padding: 0.65rem 1.25rem 0.7rem; text-align: right; }
+  .next-page__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); transition: color 0.25s; }
+  .next-page__title { font-size: 1.35rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+  .next-page__icon { display: grid; flex: none; place-items: center; width: 3.5rem; background: var(--color-teal-ink); color: var(--color-cream); transition: background-color 0.25s; }
+  .next-page__icon svg { transition: transform 0.3s var(--ease-out-soft); }
+  @media (hover: hover) {
+    .next-page:hover { background: var(--color-teal-ink); color: var(--color-cream); box-shadow: 5px 5px 0 0 var(--color-charcoal); }
+    .next-page:hover .next-page__label { color: color-mix(in srgb, var(--color-cream) 80%, transparent); }
+    .next-page:hover .next-page__icon { background: var(--color-petrol); }
+    .next-page:hover .next-page__icon svg { transform: translateX(4px); }
+  }
+  .next-page:active { box-shadow: none; }
+
+  /* «← Voltar» — regresso à página anterior (histórico real). Fixo no canto inferior esquerdo, discreto. */
+  .back-btn {
+    position: fixed;
+    z-index: 40;
+    left: max(1rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    max-width: calc(100vw - 2rem);
+    padding: 0.45rem 0.875rem 0.45rem 0.7rem;
+    border: 2px solid var(--color-charcoal);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    color: var(--color-charcoal);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.15;
+    box-shadow: 3px 3px 0 0 var(--color-charcoal);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s var(--ease-out-soft), transform 0.2s var(--ease-out-soft);
+    animation: back-in 0.35s var(--ease-out-soft) both;
+  }
+  .back-btn__page {
+    overflow: hidden;
+    padding-left: 0.5rem;
+    border-left: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    color: var(--color-teal-ink);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .back-btn__arrow { flex: none; transition: transform 0.25s var(--ease-out-soft); }
+  @media (hover: hover) {
+    .back-btn:hover { background: var(--color-charcoal); color: var(--color-cream); box-shadow: 1px 1px 0 0 var(--color-charcoal); transform: translate(2px, 2px); }
+    .back-btn:hover .back-btn__page { color: var(--color-ochre); }
+    .back-btn:hover .back-btn__arrow { transform: translateX(-3px); }
+  }
+  .back-btn:active { background: var(--color-charcoal); color: var(--color-cream); box-shadow: none; transform: translate(3px, 3px); }
+  @keyframes back-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .back-btn { animation: none; } }
+  @media print { .back-btn { display: none; } }
+  /* espaço no fim da página para o botão não tapar a última linha do rodapé */
+  .has-back footer { padding-bottom: 4.25rem; }
+
+  /* Estado provisório — discreto */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    line-height: 1.25;
+    max-width: 100%;
+  }
+  .tag-pending { border: 1.5px dashed var(--color-ochre-ink); color: var(--color-ochre-ink); }
+  .pending-star {
+    color: var(--color-terracotta-ink);
+    font-weight: 800;
+    margin-left: 0.1em;
+  }
+
+  /* Separadores */
+  .rule { border: 0; border-top: 3px solid var(--color-charcoal); }
+  .rule-thin { border: 0; border-top: 1px solid color-mix(in srgb, var(--color-charcoal) 22%, transparent); }
+
+  /* Padrões gráficos inspirados no cartaz (puro CSS) */
+  .pattern-windows {
+    background-image:
+      linear-gradient(to right, currentColor 2px, transparent 2px),
+      linear-gradient(to bottom, currentColor 2px, transparent 2px);
+    background-size: 18px 22px;
+  }
+
+  /* Ilustração do topo das páginas internas: entra a subir e aproxima-se ao passar o rato */
+  .hero-figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 10px 10px 0 0 var(--color-charcoal);
+    animation: rise 1.1s var(--ease-out-soft) 0.15s backwards;
+    transition: transform 0.5s var(--ease-out-soft), box-shadow 0.5s var(--ease-out-soft);
+  }
+  .hero-figure__img {
+    animation: hero-figure-in 1.6s var(--ease-out-soft) 0.15s backwards;
+    transition: transform 0.9s var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .hero-figure:hover { transform: translate(-3px, -3px); box-shadow: 13px 13px 0 0 var(--color-charcoal); }
+    .hero-figure:hover .hero-figure__img { transform: scale(1.05); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-figure, .hero-figure__img { animation: none; transition: none; }
+    .hero-figure:hover, .hero-figure:hover .hero-figure__img { transform: none; box-shadow: 10px 10px 0 0 var(--color-charcoal); }
+  }
+
+  /* Diagrama de Venn (Sobre): os três círculos encaixam ao entrar no ecrã.
+     Sem a classe venn--armed (sem JS ou com movimento reduzido) fica logo no estado final. */
+  .venn--armed .venn-move { opacity: 0; transform: translate(var(--venn-x), var(--venn-y)); }
+  .venn--armed .venn-core { opacity: 0; }
+  .venn--armed.is-in .venn-move { animation: venn-fit 2.4s cubic-bezier(0.45, 0.05, 0.25, 1) var(--venn-delay, 0ms) both; }
+  .venn--armed.is-in .venn-core { animation: fade-in 0.8s var(--ease-out-soft) 1.5s both; }
+
+  /* 11.ª edição (Sobre): bilhete com sombra deslocada; a linha de cada dia desenha-se ao entrar no ecrã */
+  /* Programa: nome do interveniente com pré-visualização da fotografia (PersonPeek). */
+  .person-peek {
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: zoom-in;
+    text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, var(--color-charcoal) 35%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .person-peek:hover, .person-peek[aria-expanded='true'] { color: var(--color-brick); text-decoration-color: currentColor; }
+  .person-peek__card {
+    position: fixed;
+    z-index: 60;
+    padding: 8px 8px 10px;
+    background: var(--color-paper);
+    color: var(--color-charcoal);
+    border: 2px solid var(--color-charcoal);
+    border-radius: 3px;
+    box-shadow: 6px 6px 0 0 var(--color-charcoal);
+    pointer-events: none;
+    transform-origin: var(--arrow) 100%;
+    animation: peek-in 0.22s var(--ease-out-soft) both;
+  }
+  .person-peek__card[data-below] { transform-origin: var(--arrow) 0; }
+  /* Pequena seta a apontar para o nome */
+  .person-peek__card::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--arrow) - 7px);
+    top: 100%;
+    margin-top: -5px;
+    width: 12px;
+    height: 12px;
+    background: var(--color-paper);
+    border: solid var(--color-charcoal);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .person-peek__card[data-below]::after { top: auto; bottom: 100%; margin: 0 0 -5px; border-width: 2px 0 0 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .person-peek__card { animation: fade-in 0.12s linear both; }
+  }
+
+  .edition-ticket > dl { box-shadow: 10px 10px 0 0 var(--color-charcoal); }
+  .edition-day-line { transform-origin: left center; transform: scaleX(0); transition: transform 1.1s var(--ease-out-soft) calc(var(--reveal-delay, 0ms) + 250ms); }
+  .is-visible .edition-day-line { transform: none; }
+  .edition-sub > span:first-child { transition: transform 0.5s var(--ease-out-soft); }
+  @media (hover: hover) { .edition-sub:hover > span:first-child { transform: rotate(-4deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .edition-day-line { transform: none; transition: none; }
+    .edition-sub:hover > span:first-child { transform: none; }
+  }
+
+  /* Revelação ao scroll */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes peek-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-figure-in {
+  from { transform: scale(1.08); }
+  to { transform: none; }
+}
+@keyframes venn-fit {
+  0% { opacity: 0; transform: translate(var(--venn-x), var(--venn-y)); }
+  35% { opacity: 1; }
+  78% { transform: translate(calc(var(--venn-x) * -0.045), calc(var(--venn-y) * -0.045)); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------ Mapa (Leaflet) */
+.p3-map { background: var(--color-sand); font-family: var(--font-sans); position: relative; z-index: 0; isolation: isolate; }
+/* aproxima as cores do mapa base à paleta do cartaz */
+.p3-map .leaflet-tile-pane { filter: sepia(0.35) saturate(0.75) contrast(0.95) brightness(1.02); }
+.p3-marker { display: flex; align-items: center; justify-content: center; }
+.p3-marker span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--t);
+  font-weight: 800;
+  border: 3px solid var(--color-charcoal);
+  box-shadow: 3px 3px 0 0 var(--color-charcoal);
+  transition: transform 0.2s;
+}
+.p3-marker:hover span, .p3-marker:focus span { transform: scale(1.12); }
+.p3-map .leaflet-popup-content-wrapper {
+  border-radius: 3px;
+  border: 2px solid var(--color-charcoal);
+  background: var(--color-paper);
+  box-shadow: 5px 5px 0 0 var(--color-charcoal);
+}
+.p3-map .leaflet-popup-tip { background: var(--color-charcoal); }
+.p3-map .leaflet-popup-content { margin: 12px 16px; line-height: 1.35; }
+.p3-map .leaflet-popup-content a { color: var(--color-teal-ink); }
+.p3-map.leaflet-container .leaflet-control-zoom a { color: var(--color-charcoal); width: 44px; height: 44px; line-height: 44px; font-size: 22px; }
+.p3-map .leaflet-bar { border: 2px solid var(--color-charcoal); border-radius: 3px; }

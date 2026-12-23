@@ -1,0 +1,56 @@
+{
+  "_leia-me": "FONTE ÚNICA de SEO e partilha. Usada pelo site (src/lib/useDocumentMeta.ts) e pela geração das páginas estáticas no build (scripts/seo-pages.mjs). Enquanto siteUrl for null, o build gera robots.txt com «Disallow: /», marca todas as páginas com noindex e não gera sitemap. Para publicar no domínio definitivo, indicar aqui o endereço completo com https e sem barra final (ex.: «https://dominio-definitivo.pt») e voltar a correr «npm run build». Ver docs/PUBLICACAO.md.",
+  "siteUrl": null,
+  "siteName": "Conferências P3DT 2027",
+  "locale": "pt_PT",
+  "titleSuffix": "P3DT 2027 · Territórios Periurbanos",
+  "ogImage": {
+    "path": "/img/og-p3dt-2027.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "Territórios Periurbanos: Sinergias e Tensões — 11.ª edição das Conferências P3DT, Maia, 1–2 abril 2027, com a ilustração do cartaz"
+  },
+  "pages": {
+    "/": {
+      "title": null,
+      "fullTitle": "P3DT 2027 — Territórios Periurbanos: Sinergias e Tensões · Maia, 1 e 2 de abril",
+      "ogTitle": "P3DT 2027 — Territórios Periurbanos: Sinergias e Tensões",
+      "description": "11.ª edição das Conferências P3DT — Políticas Públicas, Planeamento e Desenvolvimento Territorial. Territórios Periurbanos: Sinergias e Tensões. Fórum da Maia, 1 e 2 de abril de 2027.",
+      "ogDescription": "11.ª edição das Conferências P3DT. Fórum da Maia, 1 e 2 de abril de 2027 · Saída de campo a 31 de março."
+    },
+    "/sobre": {
+      "title": "Sobre as P3DT",
+      "description": "O que são as Conferências P3DT, a sua continuidade desde 2016, o tema da 11.ª edição e as comissões organizadora e científica."
+    },
+    "/programa": {
+      "title": "Programa",
+      "description": "Programa provisório das 11.ªs Conferências P3DT 2027: saída de campo a 31 de março; conferências e mesas-redondas a 1 e 2 de abril no Fórum da Maia."
+    },
+    "/oradores": {
+      "title": "Oradores",
+      "description": "Conferencistas, participantes nas mesas-redondas, moderadores e comentadores das 11.ªs Conferências P3DT 2027."
+    },
+    "/inscricoes": {
+      "title": "Inscrições",
+      "description": "Inscrições nas 11.ªs Conferências P3DT 2027: formação para professores (grupos 200 e 420), formação para a Administração Pública e inscrição sem formação."
+    },
+    "/informacoes-uteis": {
+      "title": "Informações úteis",
+      "description": "Localização do Fórum da Maia, como chegar, transportes públicos, estacionamento e saídas de campo das 11.ªs Conferências P3DT 2027."
+    },
+    "/historico": {
+      "title": "Histórico P3DT",
+      "description": "Arquivo das Conferências P3DT — Políticas Públicas, Planeamento e Desenvolvimento Territorial, de 2016 a 2027."
+    },
+    "/identidade": {
+      "title": "Identidade visual",
+      "description": "Sistema de design do website P3DT 2027.",
+      "noindex": true
+    },
+    "404": {
+      "title": "Página não encontrada",
+      "description": "A página pedida não existe no website das 11.ªs Conferências P3DT 2027.",
+      "noindex": true
+    }
+  }
+}
