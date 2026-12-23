@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '../lib/cn'
 import { assets } from '../config/assets'
 import { event } from '../config/event'
 import { editions } from '../config/editions'
@@ -25,6 +26,9 @@ function SourceQuote({ text, source, url }: { text: string; source: ReactNode; u
   )
 }
 
+/** Coluna de início da 1.ª pessoa da última linha, conforme o número de pessoas que nela restam (0 = linha completa). */
+const lastRowStart = ['', 'sm:col-start-3', 'sm:col-start-2']
+
 /* Cada pessoa num cartão: fotografia grande (96px) e, por baixo, nome, cargo e afiliação juntos — 3 por linha (2 no telemóvel). */
 function CommitteeList({ title, members }: { title: string; members: CommitteeMember[] }) {
   return (
@@ -32,9 +36,10 @@ function CommitteeList({ title, members }: { title: string; members: CommitteeMe
       <h3 className="mb-6 border-b-[3px] border-charcoal pb-3 text-[length:var(--text-h3)] font-extrabold leading-[var(--text-h3--line-height)] tracking-tight">
         {title}
       </h3>
-      <ul className="grid grid-cols-1 gap-x-5 gap-y-8 min-[19em]:grid-cols-2 sm:grid-cols-3">
-        {members.map((m) => (
-          <li key={m.name} className="flex min-w-0 flex-col items-start">
+      {/* Com 3 por linha usa-se uma grelha de 6 colunas (cada pessoa ocupa 2), para centrar uma última linha incompleta. */}
+      <ul className="grid grid-cols-1 gap-x-5 gap-y-8 min-[19em]:grid-cols-2 sm:grid-cols-6">
+        {members.map((m, i) => (
+          <li key={m.name} className={cn('flex min-w-0 flex-col items-start sm:col-span-2', i === members.length - (members.length % 3) && lastRowStart[members.length % 3])}>
             <Avatar id={m.personId} name={m.name} src={m.photo && `${import.meta.env.BASE_URL}img/committee/${m.photo}.webp`} size="xl" />
             <span className="mt-3 max-w-full text-lg font-bold leading-tight">{m.name}</span>
             {m.role && <span className="mt-1 text-xs font-bold uppercase tracking-[0.1em] text-ochre-ink">{m.role}</span>}
