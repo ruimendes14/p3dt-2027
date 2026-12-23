@@ -78,7 +78,9 @@ export const people = {
   },
   'joana-calvet-ferreira': {
     name: 'Joana Calvet Ferreira',
-    editorialNote: 'Na Comissão Organizadora surge como «Joana Calvet». Confirmar se se trata da mesma pessoa e a forma do nome a usar.',
+    // Mesma pessoa que «Joana Calvet» da Comissão Organizadora (confirmado pela organização, 23/12/2026): mesma fotografia.
+    photo: { src: `${import.meta.env.BASE_URL}img/committee/joana-calvet.webp`, source: 'Organização — ficheiro «FOTOS CO CC»' },
+    editorialNote: 'Na Comissão Organizadora surge como «Joana Calvet» (mesma pessoa, confirmado). Confirmar a forma do nome a usar.',
   },
   'marta-miranda-pereira': { name: 'Marta Miranda Pereira' },
   'arlindo-cunha': {

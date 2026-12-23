@@ -29,7 +29,7 @@ Estado das três modalidades (`src/config/registration.ts`); as que não têm li
 | Mesa-redonda do subtema 3 | «Moderador: Teresa Sá Marques» | Mantido «Moderador». Confirmar se deve ser «Moderadora» (a do subtema 2 diz «Moderadora: Ana Monteiro»). |
 | Joan Martínez-Alier | «Joan Martínez-Alier: (ICTA - U. Autònoma de Barcelona)», com dois pontos | Dois pontos omitidos. |
 | Fernando Allende Álvarez | «U. Autonoma de Madrid», sem acento | Mantido. Confirmar «Autónoma». |
-| Joana Calvet | «Joana Calvet Ferreira» (mesa-redonda); «Joana Calvet» (Comissão Organizadora) | Mantidos. Confirmar se é a mesma pessoa. |
+| Joana Calvet | «Joana Calvet Ferreira» (mesa-redonda); «Joana Calvet» (Comissão Organizadora) | Mesma pessoa (confirmado a 23-12-2026); nomes mantidos. Confirmar a forma do nome. |
 | Pedro Chamusca | «Pedro chamusca» (minúscula) | Apresentado com maiúscula. Confirmar. |
 | Silva Peneda | «ex. Ministro Segurança Social» | Mantido. Confirmar «ex-Ministro da Segurança Social». |
 | Subtema 2 e subtema 3 | Sem hora associada ao título | Faixa do subtema mostrada sem hora. |
@@ -82,7 +82,7 @@ Estão assinalados no site com uma nota «proposta editorial preliminar, sujeita
 **Comissão Organizadora (22/12/2026).** Integradas as 9 fotografias da pasta «FOTOS CO CC» (`public/img/committee/`; originais em `originais-imagens/fotografias-comissao-organizadora/`). Autoria não indicada.
 - [x] Inês Rocha: fotografia enviada a 22/12/2026 e integrada (original de 200 px, já apertado ao rosto)
 - [ ] Confirmar o nome «Thiago Mendes»: o ficheiro chama-se «Thiago Monteiro»
-- [ ] Confirmar se Joana Calvet (Comissão Organizadora) é Joana Calvet Ferreira (mesa-redonda do subtema 1). Se for, a mesma fotografia pode ir para a página Oradores
+- [x] Joana Calvet (Comissão Organizadora) é Joana Calvet Ferreira (mesa-redonda do subtema 1): a mesma fotografia é usada no Programa e na página Oradores (23-12-2026)
 - [ ] Fotografias pequenas na origem: Luís Meira (147 px) e Sofia Barreiros (200 px). Chegam para o tamanho atual (48 px)
 
 **Créditos retirados.** A pedido da organização, a nota de créditos das fotografias foi retirada da página Oradores (a fonte continua registada em `people.ts`). **Atenção:** as fotografias do Wikimedia Commons com licença CC BY / CC BY-SA (Maria José Roxo, José Alberto Rio Fernandes, Rúben Lois, Joan Martínez-Alier, Manuel Castro Almeida, Paulo Fernandes) exigem a atribuição da autoria. Antes de publicar: repor uma nota discreta de créditos, substituí-las por fotografias cedidas, ou obter autorização.
@@ -95,7 +95,7 @@ Estão assinalados no site com uma nota «proposta editorial preliminar, sujeita
 - [ ] Fotografias antigas, a substituir se possível: Arlindo Cunha (1999), Silva Peneda (c. 2005), José Reis (c. 2008, 123 px)
 - [ ] Fotografias de baixa resolução (≈150 px): António/Antónia Tiago, Emília Santos, Mário Nuno Neves (site da CM Maia) e Oriol Nel·lo
 - [ ] António da Silva Tiago (sessão de abertura) e Antónia da Silva Tiago (encerramento) usam a mesma fotografia, a do presidente da CM Maia. A grafia não foi alterada; confirmar se são a mesma pessoa
-- [ ] Sem fotografia (o site mostra as iniciais): Joana Calvet Ferreira e Marta Miranda Pereira
+- [ ] Sem fotografia (o site mostra as iniciais): Marta Miranda Pereira
 - [ ] Biografias curtas validadas
 - [ ] Ligações institucionais
 
