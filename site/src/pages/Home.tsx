@@ -247,7 +247,7 @@ function Presentation() {
             className="mt-8 border-l-[6px] border-ochre pl-6 text-[1.35rem] font-extrabold leading-snug tracking-tight text-petrol md:text-[1.6rem]"
           >
             Mantendo a matriz que tem caracterizado as Conferências P3DT, pretende aproximar investigação científica, políticas públicas e
-            intervenção territorial, promovendo o diálogo entre a academia, os decisores e atores sociais.
+            intervenção territorial, promovendo o diálogo entre a academia, os decisores e os atores sociais.
           </p>
           <div data-reveal className="mt-10">
             <ButtonLink to="/sobre" variant="secondary">
