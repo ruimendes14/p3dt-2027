@@ -1,6 +1,11 @@
 # Publicação do website P3DT 2027
 
-> O site **ainda não está publicado**. Este documento descreve o que é necessário para o fazer, quando a organização decidir o domínio e o alojamento.
+> **Versão provisória publicada no GitHub Pages:** https://ruimendes14.github.io/p3dt-2027/ (repositório público `ruimendes14/p3dt-2027`).
+> Cada alteração enviada para a branch `main` é publicada automaticamente pelo workflow `.github/workflows/deploy.yml` (build com `BASE_PATH=/p3dt-2027/`).
+> A indexação continua desativada (`siteUrl: null` → `noindex`). As secções abaixo descrevem a publicação no domínio definitivo.
+>
+> Atualizar o site: `git add -A && git commit -m "…" && git push` na pasta do projeto. O estado da publicação vê-se no separador «Actions» do repositório.
+> A pasta `material-recebido/` (documentos internos) não está no repositório público, apenas no computador local.
 
 ## 1. Antes de publicar (decisões da organização)
 
