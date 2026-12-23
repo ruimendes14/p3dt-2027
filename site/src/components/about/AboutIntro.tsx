@@ -183,8 +183,8 @@ export function WhatAreP3DT() {
           data-reveal
           className="lead lg:col-span-8 first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:text-[4.6rem] first-letter:font-black first-letter:leading-[0.8] first-letter:text-brick"
         >
-          As Conferências P3DT – Políticas Públicas, Planeamento e Desenvolvimento Territorial nasceram no seio do Grupo de Investigação 2
-          (Cidades e Desenvolvimento Territorial) do CEGOT, com o propósito de aproximar a academia, as políticas públicas e a intervenção
+          As Conferências P3DT – Políticas Públicas, Planeamento e Desenvolvimento Territorial nasceram no seio de um conjunto de investigadores do CEGOT do
+          Grupo de Investigação 2, com o propósito de aproximar a academia, as políticas públicas e a intervenção
           territorial. Desde as primeiras edições, assumem-se como um espaço de reflexão crítica e de debate sobre os desafios contemporâneos do
           desenvolvimento territorial, reunindo investigadores, decisores políticos, técnicos da administração pública, representantes
           institucionais e outros atores com intervenção direta no território. Ao longo das várias edições, têm abordado temas como
